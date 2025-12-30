@@ -1,0 +1,61 @@
+<!-- 首页 -->
+<view class="container">
+  <!-- 用户信息 -->
+  <view class="user-section" wx:if="{{isLoggedIn}}">
+    <view class="user-info">
+      <image class="avatar" src="{{userInfo.avatar_url || '/images/default-avatar.png'}}" />
+      <text class="nickname">{{userInfo.nickname || '未设置昵称'}}</text>
+    </view>
+  </view>
+
+  <!-- 未登录状态 -->
+  <view class="login-section" wx:if="{{!isLoggedIn}}">
+    <button class="login-btn" bindtap="handleLogin">登录</button>
+  </view>
+
+  <!-- 功能入口 -->
+  <view class="features" wx:if="{{isLoggedIn}}">
+    <view class="feature-item" bindtap="goToCreateMeeting">
+      <image class="icon" src="/images/add-meeting.png" mode="aspectFit" />
+      <text>创建会议</text>
+    </view>
+    <view class="feature-item" bindtap="goToMeetingList">
+      <image class="icon" src="/images/meeting-list.png" mode="aspectFit" />
+      <text>会议列表</text>
+    </view>
+    <view class="feature-item" bindtap="goToTaskList">
+      <image class="icon" src="/images/task-list.png" mode="aspectFit" />
+      <text>任务中心</text>
+    </view>
+  </view>
+
+  <!-- 统计信息 -->
+  <view class="stats" wx:if="{{isLoggedIn}}">
+    <view class="stat-item">
+      <text class="number">{{stats.totalMeetings}}</text>
+      <text class="label">总会议数</text>
+    </view>
+    <view class="stat-item">
+      <text class="number">{{stats.pendingTasks}}</text>
+      <text class="label">待办任务</text>
+    </view>
+    <view class="stat-item">
+      <text class="number">{{stats.completedTasks}}</text>
+      <text class="label">已完成</text>
+    </view>
+  </view>
+
+  <!-- 最近会议 -->
+  <view class="recent-meetings" wx:if="{{isLoggedIn && recentMeetings.length > 0}}">
+    <view class="section-title">最近会议</view>
+    <view class="meeting-list">
+      <view class="meeting-item" wx:for="{{recentMeetings}}" wx:key="id" bindtap="goToMeetingDetail" data-id="{{item.id}}">
+        <view class="meeting-title">{{item.title}}</view>
+        <view class="meeting-info">
+          <text class="time">{{item.start_time}}</text>
+          <text class="status status-{{item.status}}">{{item.statusText}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

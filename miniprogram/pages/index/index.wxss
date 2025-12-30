@@ -1,0 +1,169 @@
+/* pages/index/index.wxss */
+.container {
+  padding: 20rpx;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+/* 用户信息 */
+.user-section {
+  background: linear-gradient(135deg, #1890ff 0%, #36cfc9 100%);
+  border-radius: 16rpx;
+  padding: 40rpx;
+  margin-bottom: 20rpx;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  border: 4rpx solid #fff;
+  margin-right: 20rpx;
+}
+
+.nickname {
+  color: #fff;
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+/* 登录按钮 */
+.login-section {
+  text-align: center;
+  padding: 80rpx 0;
+}
+
+.login-btn {
+  background-color: #1890ff;
+  color: #fff;
+  border-radius: 40rpx;
+  width: 400rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+}
+
+/* 功能入口 */
+.features {
+  display: flex;
+  justify-content: space-around;
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 40rpx 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.feature-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.feature-item .icon {
+  width: 80rpx;
+  height: 80rpx;
+  margin-bottom: 10rpx;
+}
+
+.feature-item text {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 统计信息 */
+.stats {
+  display: flex;
+  justify-content: space-around;
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 40rpx 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-item .number {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #1890ff;
+  margin-bottom: 10rpx;
+}
+
+.stat-item .label {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 最近会议 */
+.recent-meetings {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.meeting-item {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.meeting-item:last-child {
+  border-bottom: none;
+}
+
+.meeting-title {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.meeting-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.meeting-info .time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.status {
+  font-size: 24rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 4rpx;
+}
+
+.status-scheduled {
+  color: #1890ff;
+  background-color: #e6f7ff;
+}
+
+.status-ongoing {
+  color: #52c41a;
+  background-color: #f6ffed;
+}
+
+.status-completed {
+  color: #8c8c8c;
+  background-color: #f5f5f5;
+}
+
+.status-cancelled {
+  color: #ff4d4f;
+  background-color: #fff2f0;
+}
